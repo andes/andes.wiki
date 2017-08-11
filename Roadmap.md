@@ -2,14 +2,46 @@
 
 # 🚀 Roadmap
 
-## 🔥 Milestones
+## 📅 Agenda tentativa de releases
 
-### 01/08/2017: Lanín 🗻
-Primera versión 1.0 en producción de api, web app & mobile app
+ Fecha                  | Versión | Milestone
+ ---------------------- | ------- | ----------
+ 01/Agosto/2017         | 1.0     | [Lanín](#lan%C3%ADn-)
+ 01/Octubre/2017        | 2.0     | [Domuyo](#domuyo-)
+ 01/Diciembre/2017      | 3.0     | Tromen
+ 01/Febrero/2018        | 4.0     | Chapelco
+
+## 🚩 Milestones
+
+### Lanín 🗻
+Publicación de ANDES 1.0
 #### Features
-- [ ] MPI 1.0
-- [ ] CITAS 1.0
-- [ ] RUP 1.0
-- [ ] Mobile App 1.0
+- [X] MPI 1.0
+- [X] CITAS 1.0
+- [X] RUP 1.0
+- [X] Mobile App 1.0
 
-
+### Domuyo 🗻
+Publicación de ANDES 2.0
+##### CORE
+- [ ] Administrador de permisos
+##### MPI
+- [ ] Incorporación de ANSES como fuente auténtica
+- [ ] Incoporación de foto de paciente via RENAPER
+- [ ] Interfase FHIR de consulta de pacientes
+- [ ] Integración de MPI con sistemas legacy
+##### CITAS
+- [ ] Administrador de llaves con hallazgos/trastornos
+- [ ] Administrador de espacios físicos
+- [ ] Exportador de datos de consultas
+- [ ] Lista de espera
+##### RUP
+###### CORE
+- [ ] Módulo de solicitud de prestaciones
+###### AMBULATORIO
+- [ ] Transformación y enmienda de problemas
+- [ ] Molécula de autocitación
+- [ ] Molécula de interconsultas
+- [ ] Molécula de medicación
+- [ ] Molécula Control de Niño Sano
+- [ ] Vinculación SNOMED - CIE10
