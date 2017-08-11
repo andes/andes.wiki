@@ -47,3 +47,8 @@
 - [ ] Molécula de medicación
 - [ ] Molécula Control de Niño Sano
 - [ ] Vinculación SNOMED - CIE10
+##### MOBILE APP
+###### PARA PACIENTES
+- [ ] Publicación en Google Play Store
+- [ ] Sacar un turno
+- [ ] Actualización de datos de contacto y domicilio (Dónde vivo, Dónde trabajo)
