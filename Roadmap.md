@@ -6,15 +6,15 @@
 
  Fecha                  | Versión | Milestone
  ---------------------- | ------- | ----------
- 01/Agosto/2017         | 1.0     | [Lanín](#-lan%C3%ADn)
- 01/Octubre/2017        | 2.0     | [Domuyo](#-domuyo)
- 01/Diciembre/2017      | 3.0     | Tromen
- 01/Febrero/2018        | 4.0     | Chapelco
+ 1/Agosto/2017          | 1.0     | [Lanín](#-lan%C3%ADn)
+ 1/Octubre/2017         | 2.0     | [Domuyo](#-domuyo)
+ 1/Diciembre/2017       | 3.0     | Tromen
+ 1/Febrero/2018         | 4.0     | Chapelco
 
 ## 🚩 Milestones
 
 ### 🗻 Lanín
-01/Agosto/2017. Versión: 1.0
+**Versión 1.0 | 1/Agosto/2017**
 
 #### Features
 - [X] MPI 1.0
@@ -23,7 +23,7 @@
 - [X] Mobile App 1.0
 
 ### 🗻 Domuyo
-01/Octubre/2017. Versión: 2.0
+**Versión 2.0 | 1/Octubre/2017**
 
 ##### CORE
 - [ ] Administrador de permisos
