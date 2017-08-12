@@ -3,8 +3,8 @@
 ## Bienvenido a la Wiki de ANDES
 ANDES es un **ecosistema de aplicaciones de salud** coordinado a través de una capa de interoperabilidad, basado en estándares internacionales tales como **HL7/FHIR, SNOMED, LOINC y DICOM**, distribuido en forma **absolutamente libre y gratuita** bajo el licenciamiento GPL.
 
-## Roadmap
-https://github.com/andes/andes/wiki/Roadmap
+## Accesos rápidos
+* [Roadmap](Roadmap)
 
 ## Sitio oficial
 https://www.andes.gob.ar
