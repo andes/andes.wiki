@@ -18,25 +18,24 @@ El estándar HL7, CDA es un estándar de etiquetas de documentos que especifica 
 ### Pasos a seguir
 
 1) Identificación y registración de la fuente auténtica proveedora de los documentos clínicos.
-2) Elaboración de nu acuerdo de interoperabilidad entre la fuente proveedora y el Ministerio de Salud de la Provincia del Neuquén.
+2) Elaboración de un acuerdo de interoperabilidad entre la fuente proveedora y el Ministerio de Salud de la Provincia del Neuquén.
 3) Definición de los tipos de prestaciones.
 4) Obtención de los permisos para interoperar con la generación de un token de aplicación.
 5) Instructivo para iniciar el intercambio de información (link a swagger)
 
 #### Identificación y registración de la fuente auténtica
 
-Es necesario que te indentifiquemos como organización generadora de datos de salud, para poder registrarte en nuestro sistema y brindarte un acceso al mismo.
+Es necesario que te identifiquemos como organización generadora de datos de salud, para poder registrarte en nuestro sistema y brindarte un acceso al mismo.
 
-Entonces, como primer paso hay que enviar un email a info@andes.gob.ar con los datos de la organización y un teléfono de contacto para que podamos realizar una primera comunicación.
-
+deberás enviar un email a info@andes.gob.ar con los datos de la organización y un teléfono de contacto para que podamos realizar una primera comunicación.
 
 #### Autentificación
 
-Luego de cargar sus datos en nuestro sistema, le enviaremos su identificador de la organización y un __token de aplicación__, el cúal es necesario para autentificarse cada vez que te comunique con nuestros servicios.
+Luego de cargar sus datos en nuestro sistema, te enviaremos tú identificador de organización y un __token de aplicación__, el cúal es necesario para autenticarte cuando te comuniques con nuestros servicios.
 
-Esta interacción, se realiza mediante el protocolo HTTP y requiere incluir el siguiente header para autentificarse:
+Esta interacción, se realiza mediante el protocolo HTTP y requiere incluir el siguiente header:
 
-```
+```javascript
 Authorization: JWT [token]
 ```
 
