@@ -26,4 +26,4 @@
  --- | ------ | ------- | ------- | -------------
   12.345.678   | ...        | ...        |     Adminstrativo/Médico/Técnico    | ...
  
-5. 👨 Cada usuario debe generar su usuario único provincial OneLogin desde [esta página](https://egov5.neuquen.gov.ar/CAS_acceso/index?actual=https://cas.neuquen.gov.ar/cas/login?service=https%3a%2f%2flogin.neuquen.gov.ar%2f)
+5. 👨 Cada persona debe generar su usuario único provincial OneLogin desde [esta página](https://egov5.neuquen.gov.ar/CAS_acceso/index?actual=https://cas.neuquen.gov.ar/cas/login?service=https%3a%2f%2flogin.neuquen.gov.ar%2f)
