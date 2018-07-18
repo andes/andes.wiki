@@ -9,7 +9,7 @@
 - Un puerto USB disponible para conexión de scanner de DNI (si es necesario)
 
 2. 💳 Scanner de DNI
-- Las computadoras que empadrones pacientes deben tener un scanner de códigos de barra 2D compatible con formato PDF417
+- Las computadoras que funcionen como Punto de Acreditación de pacientes deben tener un scanner de códigos de barra 2D compatible con formato PDF417
 - Recomendamos el dispositivo [Honeywell MK7580g](https://www.honeywellaidc.com/products/barcode-scanners/hands-free/genesis-7580g) el cual debe estar configurado con [esta guía](https://github.com/andes/andes/raw/master/docs/ANDES%20Configuracion%20escaner%20MPI.pdf)
 
 3. 📄 Listar todas las prestaciones médico-asistenciales que serán registradas. ANDES utiliza el concepto de _Prestación_ para toda actividad realizada en una organización de salud. Las prestaciones incluyen consultas, prácticas, procedimientos, etc.
