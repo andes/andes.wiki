@@ -2,6 +2,8 @@
 
 # 🚀 Roadmap
 
+A partir de Junio/2018 Utilizamos [Open Project](https://www.openproject.org/)  para gestionar el proyecto. El roadmap actualizado lo encontrarán en https://pm.andes.gob.ar/projects/andes/roadmap
+
 ## 📅 Agenda de publicación de releases
 
  Fecha                  | Versión | Milestone
