@@ -26,8 +26,8 @@ Para mejor organización y navegación, el código sigue el esquema de la [arqui
     │    └── ...                  
     └── ...
 
-### API
-Cada componente tiene cuadro directorios que organizan los archivos.
+### API (https://github.com/andes/api)
+Cada componente tiene 4 directorios que organizan los archivos.
 
     .
     ├── core                        
@@ -57,3 +57,17 @@ Componentes como RUP, por su complejidad, están subdivididos en subcomponentes
     │    └── ...                   
     └── ...
 
+### APP (https://github.com/andes/app)
+Cada componente tiene 7 directorios que organizan los archivos.
+
+    .
+    ├── core                        
+    │    ├── mpi
+    │    │   ├── assets             # Images & SCSS
+    │    │   ├── components         # Componentes
+    │    │   ├── controllers        # Controladores y funciones compartidas
+    │    │   ├── directives         # Directivas
+    │    │   ├── interfaces         # Interfaces
+    │    │   ├── pipes              # Pipes
+    │    │   └── services           # Servicios
+    │    └── ...                 
