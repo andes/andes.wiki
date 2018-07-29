@@ -52,7 +52,7 @@ Para mejor organización y navegación, el código está organizado de la siguie
     │    ├── mitos                  # Terminología & mapeos
     │    ├── mpi                    # Master Patient Index
     │    └── tm                     # Tablas maetras (organizaciones, profesionales, ...)
-    ├── shared                      # Conponentes compartidos entre las aplicaciones
+    ├── shared                      # Componentes compartidos entre las aplicaciones
     │    ├── auth                   # Autenticación y Autorización
     │    ├── log                    # Utilidades de logging
     │    ├── status                 # Monitor de estado
