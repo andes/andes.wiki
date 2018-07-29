@@ -71,3 +71,12 @@ Cada componente tiene 7 directorios que organizan los archivos.
     │    │   ├── pipes              # Pipes
     │    │   └── services           # Servicios
     │    └── ...                 
+    ├── shared
+    │    ├── assets           
+    │    ├── components       
+    │    ├── controllers       
+    │    ├── directives        
+    │    ├── interfaces       
+    │    ├── pipes            
+    │    └── services          
+    └── ...                 
