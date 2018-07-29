@@ -30,42 +30,24 @@ El código fuente de las aplicaciones y componentes está en sus respectivos [pr
 Para mejor organización y navegación, el código está organizado de la siguiente manera:
 
     .
-    ├── core                   # xxxx
-    │    ├── x                    # xxxx
-    │    ├── auth                   # xxxx
-    │    ├── mpi                   # xxxx
-    │    ├── tm                   # xxxx
-    │    ├── mitos               # xxxx
-    │    ├── huds          # xxxx
-    │    ├── log                   # xxxx
-    │    ├── status                   # xxxx
-    │    └── x                   # xxxx
-    ├── core                   # xxxx
-    │    ├── x                    # xxxx
-    │    ├── x                   # xxxx
-    │    ├── x                   # xxxx
-    │    ├── x                   # xxxx
-    │    ├── x                   # xxxx
-    │    ├── x                   # xxxx
-    │    └── x                   # xxxx
-    ├── core                   # xxxx
-    │    ├── x                    # xxxx
-    │    ├── x                   # xxxx
-    │    ├── x                   # xxxx
-    │    ├── x                   # xxxx
-    │    ├── x                   # xxxx
-    │    ├── x                   # xxxx
-    │    └── x                   # xxxx
-    ├── core                   # xxxx
-    │    ├── x                    # xxxx
-    │    ├── x                   # xxxx
-    │    ├── x                   # xxxx
-    │    ├── x                   # xxxx
-    │    ├── x                   # xxxx
-    │    ├── x                   # xxxx
-    │    └── x                   # xxxx
-    ├── LICENSE
-    └── x
+    ├── apps                        # Aplicaciones
+    │    ├── citas                  # Turnos & Agendas
+    │    ├── mobileApp              # Aplicaciones móvil
+    │    ├── rup                    # Registro Universal de Prestaciones
+    │    └── ...                  
+    ├── connect                     # Capa de interoperabilidad
+    │    ├── cda                    # HL7's CDA
+    │    ├── fhir                   # APIs FHIR
+    │    └── webhooks               # Eventos
+    ├── core                        # Componentes del núcleo de ANDES
+    │    ├── huds                   # Historia de salud
+    │    ├── mitos                  # Terminología & mapeos
+    │    ├── mpi                    # Master Patient Index
+    │    └── tm                     # Tablas maetras (organizaciones, profesionales, ...)
+    ├── shared                      # Conponentes compartidos entre las aplicaciones
+    │    ├── auth                   # Autenticación y Autorización
+    │    ├── log                    # Utilidades de logging
+    │    ├── status                 # Monitor de estado
+    │    └── ...                  
+    └── ...
 
-## Sitio oficial
-https://www.andes.gob.ar
