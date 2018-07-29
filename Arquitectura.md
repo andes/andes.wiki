@@ -1,4 +1,4 @@
-### Esquema de la arquitectura
+## Esquema de la arquitectura
 
 ![Arquitectura](https://github.com/andes/andes.github.io/raw/master/images/arquitectura.v2018.png)
 
