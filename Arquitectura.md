@@ -51,7 +51,7 @@ Para mejor organización y navegación, el código está organizado de la siguie
     │    ├── huds                   # Historia de salud
     │    ├── mitos                  # Terminología & mapeos
     │    ├── mpi                    # Master Patient Index
-    │    └── tm                     # Tablas maetras (organizaciones, profesionales, ...)
+    │    └── tm                     # Tablas maestras (organizaciones, profesionales, ...)
     ├── shared                      # Componentes compartidos entre las aplicaciones
     │    ├── auth                   # Autenticación y Autorización
     │    ├── log                    # Utilidades de logging
