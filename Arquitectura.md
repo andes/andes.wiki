@@ -6,24 +6,34 @@
 
 1. **Core**: componentes básicos del núcleo de ANDES
 2. **Apps**: aplicaciones básicas que implementan las herramientas administrativas y asistenciales más usadas en el ámbito de la salud.
-3. **Interoperabilidad**: capa segura de comunicación HL7/FHIR entre las aplicaciones y el core
+3. **Interoperabilidad**: capa segura de comunicación HL7, FHIR & WebHooks
 
 ### Core
 
-| Componente  | Descripción | Docs |
-| ------------- | ------------- | ------------- |
-| MPI  | Master Patient Index  | *Próximamente* |
-| HUDS  | Historia de Salud  | *Próximamente* |
-| TM  | Tablas Maestras | *Próximamente* |
-| TERM  | Servidor de terminología | *Próximamente* |
+| Componente  | Descripción |
+| ------------- | ------------- |
+| MPI  | Master Patient Index  |
+| HUDS  | Historia de Salud |
+| TM  | Tablas Maestras |
+| MITOS  | Terminología & Mapeos  |
 
-### Apps nativas
+### Apps
 
-| Componente  | Descripción | Docs |
-| ------------- | ------------- | ------------- |
-| CITAS  | Agendas & Turnos | *Próximamente* |
-| RUP  | Registro Universal de Prestaciones  | *Próximamente* |
-| Mobile App | Aplicación móvil para acceso de pacientes y profesionales | *Próximamente* |
+| Componente  | Descripción |
+| ------------- | ------------- |
+| CITAS  | Agendas & Turnos  |
+| RUP  | Registro Universal de Prestaciones |
+| Mobile App | Aplicación móvil para acceso de pacientes y profesionales |
+| Third party | Aplicaciones que se integran al ecosistema ANDES |
+
+### Interoperabilidad
+
+| Componente  | Descripción |
+| ------------- | ------------- |
+| Nativa | APIs de cada aplicación nativa  |
+| CDA  | Creación, guardado y lectura de documentos clínicos [CDA](http://www.hl7.org/implement/standards/product_brief.cfm?product_id=7) compatible con [MAIS](https://www.mais.org.ar/) |
+| FHIR | APIs [FHIR](https://www.hl7.org/fhir/) |
+| Webhooks | Registración a [eventos](https://developer.github.com/webhooks/)  |
 
 ## Código fuente
 El código fuente de las aplicaciones y componentes está en sus respectivos [proyectos](https://github.com/andes)
