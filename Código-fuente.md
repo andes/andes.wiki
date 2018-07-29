@@ -15,12 +15,12 @@ Para mejor organización y navegación, el código sigue el esquema de la [arqui
     │    ├── fhir                   # APIs FHIR
     │    └── webhooks               # Eventos
     ├── core                        # Componentes del núcleo de ANDES
+    │    ├── auth                   # Autenticación y Autorización
     │    ├── huds                   # Historia de salud
     │    ├── mitos                  # Terminología & mapeos
     │    ├── mpi                    # Master Patient Index
     │    └── tm                     # Tablas maestras (organizaciones, profesionales, ...)
     ├── shared                      # Componentes compartidos entre las aplicaciones
-    │    ├── auth                   # Autenticación y Autorización
     │    ├── log                    # Utilidades de logging
     │    ├── status                 # Monitor de estado
     │    └── ...                  
