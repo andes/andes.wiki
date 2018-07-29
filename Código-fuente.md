@@ -1,4 +1,3 @@
-## Código fuente
 El código fuente de las aplicaciones y componentes está en sus respectivos [proyectos](https://github.com/andes).
 Para mejor organización y navegación, el código sigue el esquema de la [arquitectura de ANDES](Arquitectura).
 
