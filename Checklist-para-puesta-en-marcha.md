@@ -20,10 +20,9 @@
  Prestación 2          | 
  Prestación n          | ....
 
-4. ✅ Listar todos los usuarios, el perfil y las prestaciones a las que tiene acceso (para dar turnos, registrar una consulta, etc)
+4. ✅ Listar cada usuario, el perfil y las prestaciones a las que tiene acceso (para dar turnos, registrar una consulta, etc) y enviar este listado a info@andes.gob.ar para generar los permisos.
 
  DNI | Nombre | Apellido | Perfil | Prestaciones
  --- | ------ | ------- | ------- | -------------
   12.345.678   | ...        | ...        |     Adminstrativo/Médico/Técnico    | ...
  
-5. 👨 Cada persona debe generar su usuario único provincial OneLogin desde [esta página](https://egov5.neuquen.gov.ar/CAS_acceso/index?actual=https://cas.neuquen.gov.ar/cas/login?service=https%3a%2f%2flogin.neuquen.gov.ar%2f)
