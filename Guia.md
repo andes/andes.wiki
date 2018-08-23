@@ -1,6 +1,6 @@
 # Guía de desarrollo
 
-## Actualización periódica con master.
+## Actualización periódica con master
 
 Cada vez que se realice una publicación en producción, actualizar la rama en la que trabajamos:
 
@@ -13,7 +13,7 @@ git pull origin master
 Antes de cada commit o al final del desarrollo lintear el código con el siguiente comando: 
 
 ```javascript
-npm run lint – --fix 
+npm run lint -- --fix 
 ```
 
 En VSCode se puede agregar la extensión tslint y cambiar la configuración para que se corrijan algunos errores al guardar el archivo. 
@@ -32,7 +32,7 @@ router.get('/home', (req, res, next) => {
 });
 ```
 
-En casos particulares no es posible usar las arrow functions porque se pierde la referencia a `this`. Por ejemplo, en los hooks de mongoose:
+En casos particulares no es posible usar las `arrow functions` porque se pierde la referencia a `this`. Por ejemplo, en los hooks de mongoose:
 
 ```javascript
 PacienteAppSchema.pre('save', function (next) {
@@ -86,9 +86,28 @@ const nombre = `Mi nombre es: "${nombre}"`;  // OK
 const nombre = 'Mi nombre es: "' + nombre + '"';  // MAL
 ```
 
+##### Comentario de código
+
+Escribir un breve comentario de cada función desarrollada con el siguiente formato: 
+
+```javascript
+
+/**
+ *  Generan un token JWT apartir de una cuenta de usuario
+ *  @param {object} user Usuario a registrar
+ *  @param {object} profesional Objecto profesional relacionado con la cuenta de usuario
+ *  @param {array} permisos Listado de permisos
+ */
+
+function generateToken(user, profesional, permisos) {
+    ...
+}
+
+```
+
 ## Express
 
-#####No usar comodines en las rutas
+##### No usar comodines en las rutas
 
 El uso de comodines en la rutas puede traer problemas al cambiar el orden de las rutas o al agregar una nueva antes que esta.
 
@@ -153,7 +172,6 @@ router.patch('/prestaciones/:id', (req, res, next) => {
 });
 
 // Ruta más detallada: 
-
 router.patch('/prestaciones/:id/paciente', (req, res, next) => {
     let prestacion = await Prestacion.findById(req.params.id);
     
@@ -175,13 +193,20 @@ let router = Router();
 // Forma rápida de proteger varias rutas
 router.use('/prestacion', Auth.authenticate());
 
+// Chequeo general de un permiso.
+router.use('/prestacion', (req, res, next) => {
+    if (!Auth.check('modulo:accion:metodo)) {
+        return next(403);
+    }
+    return next();
+});
+
 router.get('/prestacion/:id/estado', (req, res, next) => {}); // Historial de estados
 router.post('/prestacion/:id/estado', (req, res, next) => {}); // Cambia a un estado nuevo
 router.delete('/prestacion/:id/estado/:id', (req, res, next) => {}); // Deshace una modificación.
 
 export = router;
 ```
-
 
 ## Mongoose 
 
