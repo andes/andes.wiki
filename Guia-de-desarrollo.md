@@ -1,6 +1,6 @@
 # Guía de desarrollo
 
-## Actualización periódica con master
+### Actualización periódica con master
 
 Cada vez que se realice una publicación en producción, actualizar la rama en la que trabajamos:
 
@@ -8,7 +8,7 @@ Cada vez que se realice una publicación en producción, actualizar la rama en l
 git pull origin master
 ```
 
-## Linteo
+### Linteo
 
 Antes de cada commit o al final del desarrollo lintear el código con el siguiente comando: 
 
@@ -63,6 +63,8 @@ import { User } users from '../schemas/user';
 User.find();
 ```
 
+(*) Excepto en los casos que se importen muchos elementos.
+ 
 ##### Nombre de variables
 
 Usar nombres descriptivos de variables. Evitar el uso de nombres como `data`. User el nombre en plural cuando hablamos de un array de objetos.
@@ -77,18 +79,30 @@ let user  = await User.find({ }); // Wrong
 let user  = await User.findOne({ }); // Okey
 ```
 
+Agregar el tipo de variable en el caso que no pueda ser inferido.
+
+```javascript
+router.post('/login', (req, res, next) => {
+    let email: String = req.body.email;
+    let password: String = req.body.password;
+
+    ...
+
+});
+```
+
 ##### Strings
 
 Usar [`Template Literals`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Template_literals) para concatenar strings.
 
 ```javascript
-const nombre = `Mi nombre es: "${nombre}"`;  // OK
-const nombre = 'Mi nombre es: "' + nombre + '"';  // MAL
+const nombre = `Mi nombre es: "${nombre}"`;  // Okey
+const nombre = 'Mi nombre es: "' + nombre + '"';  // Wrong
 ```
 
 ##### Comentario de código
 
-Escribir un breve comentario de cada función desarrollada con el siguiente formato: 
+Escribir un breve comentario de cada función y rutas desarrolladas con el siguiente formato: 
 
 ```javascript
 
@@ -195,7 +209,7 @@ router.use('/prestacion', Auth.authenticate());
 
 // Chequeo general de un permiso.
 router.use('/prestacion', (req, res, next) => {
-    if (!Auth.check('modulo:accion:metodo)) {
+    if (!Auth.check('prestacion:estado:?')) {
         return next(403);
     }
     return next();
@@ -219,7 +233,7 @@ import { mode, Model, Document, Types, SchemaTypes } from 'mongoose';
 
 ##### Nombres de schemas y modelos
 
-- Los nombres de schemas y modelos deben arrancar en mayusculas.
+- Los nombres de schemas y modelos deben arrancar en mayúscula.
 - El schema debe terminar con la palabra `Schema`.
 - Las collecciones tienen que estar en plural y los modelos en singular.
 
@@ -230,7 +244,7 @@ export let UserSchema = new Schema({
     ...
 });
 
-export User = model('users', UsersSchema, 'users');
+export User = model('users', UserSchema, 'users');
 
 ```
 
@@ -282,14 +296,6 @@ try {
 }
 ```
 
-###### new Promise()
-Esta prohibido el uso de la sentencia `new Promise` excepto que un modulo **externo** no haya implementado promesas. Casi todos los modulos de `node` y los externos instalados desde `npm` ya implementan la metodología de promesas.
-
-```javascript
-new Promise((resolve, reject) => {
-});
-```
-
 ###### Iteraciones for
 El uso de async/await dentro de un `for` provoca la serialización del for. Usar el paquete `async` o la función `Promise.all` para evitar este efecto.
 
@@ -319,12 +325,52 @@ try {
 }
 ```
 
+###### new Promise()
+Esta prohibido el uso de la sentencia `new Promise` excepto que un modulo **externo** no haya implementado promesas. Casi todos los modulos de `node` y los externos instalados desde `npm` ya implementan la metodología de promesas.
+
+```javascript
+
+// Funcionalidad encapsulada en una Promise.
+function find() {
+    new Promise((resolve, reject) => {
+        User.find({ ... }).then((users) => {
+    
+            ...
+    
+            return resolve(users);
+        })
+    });
+}
+
+// Devolver directamente la promise del find.
+function find() {
+    return User.find({ ... }).then((users) => {
+
+        ...
+
+        return users;
+    });
+}
+
+
+// Funcionalidad implementada con await.
+async function find() {
+    let users = await User.find({ ... });
+
+    ...
+
+    return users;
+}
+
+
+```
+
 ##### Callbacks
 
 Si un modulo externo a Andes solo presenta su funcionalidad bajo el patrón de callbacks, encapsular la función en una `Promise` y luego continuar usando async/await. 
 
 ```javascript
-function soapClient(url, opciones) {
+async function soapClient(url, opciones) {
     return new Promise((resolve, reject) => {
         soap.createClient(url, opciones, (errCreate, client) => {
             if (errCreate) {
