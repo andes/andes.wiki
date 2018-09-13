@@ -1,3 +1,32 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+## Contenido
+
+- [Guía de desarrollo](#gu%C3%ADa-de-desarrollo)
+        - [Actualización periódica con master](#actualizaci%C3%B3n-peri%C3%B3dica-con-master)
+        - [Lint](#lint)
+    - [General](#general)
+                - [Arrow functions](#arrow-functions)
+                - [Imports](#imports)
+                - [Nombre de variables](#nombre-de-variables)
+                - [Strings](#strings)
+                - [Comentario de código](#comentario-de-c%C3%B3digo)
+    - [Express](#express)
+                - [No usar comodines en las rutas](#no-usar-comodines-en-las-rutas)
+                - [Usar nombres adecuados](#usar-nombres-adecuados)
+                - [Uso de middleware](#uso-de-middleware)
+    - [Mongoose](#mongoose)
+                - [Importar solo los elementos necesarios.](#importar-solo-los-elementos-necesarios)
+                - [Nombres de schemas y modelos](#nombres-de-schemas-y-modelos)
+                - [Interfaces](#interfaces)
+    - [Async vs Promises](#async-vs-promises)
+                    - [Iteraciones for](#iteraciones-for)
+                    - [Concurrencia](#concurrencia)
+                    - [new Promise()](#new-promise)
+                - [Callbacks](#callbacks)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 # Guía de desarrollo
 
 ### Actualización periódica con master
@@ -8,7 +37,7 @@ Cada vez que se realice una publicación en producción, actualizar la rama en l
 git pull origin master
 ```
 
-### Linteo
+### Lint
 
 Antes de cada commit o al final del desarrollo lintear el código con el siguiente comando: 
 
@@ -53,7 +82,7 @@ users.User.find();
 
 ```
 
-Remplazar por: 
+Reemplazar por: 
 
 ```javascript
 import { User } users from '../schemas/user';
@@ -85,9 +114,7 @@ Agregar el tipo de variable en el caso que no pueda ser inferido.
 router.post('/login', (req, res, next) => {
     let email: String = req.body.email;
     let password: String = req.body.password;
-
     ...
-
 });
 ```
 
@@ -96,13 +123,13 @@ router.post('/login', (req, res, next) => {
 Usar [`Template Literals`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Template_literals) para concatenar strings.
 
 ```javascript
-const nombre = `Mi nombre es: "${nombre}"`;  // Okey
 const nombre = 'Mi nombre es: "' + nombre + '"';  // Wrong
+const nombre = `Mi nombre es: "${nombre}"`;  // Okey
 ```
 
 ##### Comentario de código
 
-Escribir un breve comentario de cada función y rutas desarrolladas con el siguiente formato: 
+Escribir un breve comentario de cada función y rutas desarrolladas. Se recomienda la extensión de VSCode [Document This](https://marketplace.visualstudio.com/items?itemName=joelday.docthis).
 
 ```javascript
 
@@ -112,7 +139,6 @@ Escribir un breve comentario de cada función y rutas desarrolladas con el sigui
  *  @param {object} profesional Objecto profesional relacionado con la cuenta de usuario
  *  @param {array} permisos Listado de permisos
  */
-
 function generateToken(user, profesional, permisos) {
     ...
 }

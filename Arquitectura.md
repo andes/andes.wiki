@@ -1,3 +1,14 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+## Contenido
+
+- [Esquema de la arquitectura](#esquema-de-la-arquitectura)
+  - [Core](#core)
+  - [Apps](#apps)
+  - [Interoperabilidad](#interoperabilidad)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ## Esquema de la arquitectura
 
 ![Arquitectura](https://github.com/andes/andes.github.io/raw/master/images/arquitectura.v2018.png)

@@ -1,3 +1,13 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+## Contenido
+
+- [Organización general](#organizaci%C3%B3n-general)
+- [API (https://github.com/andes/api)](#api-httpsgithubcomandesapi)
+- [APP (https://github.com/andes/app)](#app-httpsgithubcomandesapp)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 El código fuente de las aplicaciones y componentes está en sus respectivos [proyectos](https://github.com/andes).
 Para mejor organización y navegación, el código sigue el esquema de la [arquitectura de ANDES](Arquitectura).
 
