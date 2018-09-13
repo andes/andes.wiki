@@ -1,0 +1,52 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+## Contenido
+
+- [Guía para utilización de GIT](#gu%C3%ADa-para-utilizaci%C3%B3n-de-git)
+    - [Actualización periódica con master](#actualizaci%C3%B3n-peri%C3%B3dica-con-master)
+    - [Realizar commits pequeños](#realizar-commits-peque%C3%B1os)
+    - [Usar estilo imperativo](#usar-estilo-imperativo)
+    - [Ejemplos de mensajes de commits que deben evitarse ⛔](#ejemplos-de-mensajes-de-commits-que-deben-evitarse-)
+    - [Referencias especiales en GitHub](#referencias-especiales-en-github)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
+# Guía para utilización de GIT
+
+### Actualización periódica con master
+
+Cada vez que se realice una publicación en producción, actualizar la rama en la que trabajamos:
+
+```
+git pull master
+```
+
+### Realizar commits pequeños
+La bitácora de commits deben contar una historia. Los mensajes deben ser cortos y explicitar cuáles son los cambios realizados.
+
+Cada commit debe tener una única funcionalidad. Si, por ejemplo se corrigen dos bugs, deben realizarse dos commits separados.
+
+### Usar estilo imperativo
+Escribir los mensajes en presente como si se le indicase a alguien una acción a seguir. No escribir en pasado.
+Se puede utilizar la siguiente frase para ayudar a formular el mensaje:
+> Si se aplica este commit, se _(commit message)_
+> 
+> Si se aplica este commit, se resuelve el problema con iPhone
+> 
+> Si se aplica este commit, se actualiza funcionalidad de agendas
+
+### Ejemplos de mensajes de commits que deben evitarse ⛔
+- fixed a bug
+- changed a few things
+- removing method
+- se arreglo lo sugerido
+- little fix
+- fixito
+- commit
+- commitcito
+- update
+  
+### Referencias especiales en GitHub
+- **fix #123** cierra automáticamente el issue #123
+- **close #345** // cierra automáticamente el issue #345
+- **merge #678 into master**  // referencia el pull request #678
