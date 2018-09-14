@@ -3,16 +3,16 @@
 ## Contenido
 
 - [Guía para utilización de GIT](#gu%C3%ADa-para-utilizaci%C3%B3n-de-git)
-    - [Comandos frecuentes](#comandos-frecuentes)
-        - [Actualización periódica con master](#actualizaci%C3%B3n-peri%C3%B3dica-con-master)
-        - [Estado actual](#estado-actual)
-        - [Manejo de ramas](#manejo-de-ramas)
-        - [Operaciones especiales (ESCRIBIR)](#operaciones-especiales-escribir)
-    - [Cómo realizar commits](#c%C3%B3mo-realizar-commits)
-        - [Hace commits pequeños](#hace-commits-peque%C3%B1os)
-        - [Usar estilo imperativo](#usar-estilo-imperativo)
-        - [Ejemplos de mensajes de commits que deben evitarse](#ejemplos-de-mensajes-de-commits-que-deben-evitarse)
-        - [Referencias especiales en GitHub](#referencias-especiales-en-github)
+  - [Comandos frecuentes](#comandos-frecuentes)
+    - [Actualización periódica con master](#actualizaci%C3%B3n-peri%C3%B3dica-con-master)
+    - [Estado actual](#estado-actual)
+    - [Manejo de ramas](#manejo-de-ramas)
+    - [Operaciones especiales (ESCRIBIR)](#operaciones-especiales-escribir)
+  - [Cómo realizar commits](#c%C3%B3mo-realizar-commits)
+    - [Hace commits pequeños](#hace-commits-peque%C3%B1os)
+    - [Usar estilo imperativo](#usar-estilo-imperativo)
+    - [Ejemplos de mensajes de commits que deben evitarse](#ejemplos-de-mensajes-de-commits-que-deben-evitarse)
+    - [Referencias especiales en GitHub](#referencias-especiales-en-github)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
