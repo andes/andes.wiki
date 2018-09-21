@@ -43,8 +43,8 @@ git merge [branch-name] // Combina el historial de la rama especificada con la r
 
 ### Operaciones especiales 
 ```
-En algunas situaciones, cuando se trabajando en diferentes ramas pueden presentarse situaciones en
-donde solo queremos capturar un commit específico de una rama y pasarla a la otra,
+En algunas situaciones, cuando se trabajando en diferentes ramas pueden presentarse
+situaciones en donde solo queremos capturar un commit específico de una rama y pasarla a la otra,
 ya que no queremos hacer un merge entre ambas ramas porque estarían pasando otros cambios que no deseamos.
 Para estos casos nos puede ayudar el comando “cherry-pick”.
 
@@ -77,9 +77,9 @@ Con esto se identifica el #ID del commit C2B para poder pasarlo a la rama A (mas
 3. Una vez teniendo el #ID del commit, cambiamos de rama a la A (master) para realizar un cherry-pick
 $ git checkout master
 
-Al realizar un cherry-pick indicamos que solo el commit con el #ID va ser aplicado en la rama donde estamos actualmente, en este caso en la rama A (master).
-Para este ejemplo el commit es C2B
-El formato del cherry-pick sería el siguiente: git cherry-pick #ID
+Al realizar un cherry-pick indicamos que solo el commit con el #ID va ser aplicado
+ en la rama donde estamos actualmente, en este caso en la rama A (master). 
+Para este ejemplo el commit es C2B. El formato del cherry-pick sería el siguiente: git cherry-pick #ID
 
 $ git cherry-pick 0244a2f19abf4a38ac77b6c376512c0e0a86d9d4
 
