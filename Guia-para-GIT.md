@@ -7,7 +7,7 @@
         - [Actualización periódica con master](#actualizaci%C3%B3n-peri%C3%B3dica-con-master)
         - [Estado actual](#estado-actual)
         - [Manejo de ramas](#manejo-de-ramas)
-        - [Operaciones especiales (ESCRIBIR)](#operaciones-especiales-escribir)
+        - [Operaciones especiales](#operaciones-especiales-escribir)
     - [Cómo realizar commits](#c%C3%B3mo-realizar-commits)
         - [Hacer commits pequeños](#hacer-commits-peque%C3%B1os)
         - [Usar estilo imperativo](#usar-estilo-imperativo)
@@ -41,9 +41,53 @@ git checkout [branch-name] // Cambia de rama. Si hay archivos modificados, los p
 git merge [branch-name] // Combina el historial de la rama especificada con la rama actual
 ```
 
-### Operaciones especiales (ESCRIBIR)
+### Operaciones especiales 
 ```
-git cherrry [branch-name] // xxxxx
+En algunas situaciones, cuando se trabajando en diferentes ramas pueden presentarse situaciones en
+donde solo queremos capturar un commit específico de una rama y pasarla a la otra,
+ya que no queremos hacer un merge entre ambas ramas porque estarían pasando otros cambios que no deseamos.
+Para estos casos nos puede ayudar el comando “cherry-pick”.
+
+Tenemos dos ramas
+A (master)
+B (nuevafuncionalidad)
+
+Queremos pasar los un commit de la rama B a la rama A.
+
+1. Para ver los commits de la rama A realizo un git log
+$ git log --pretty=oneline
+
+3cdd67fed7ce2265cb366787455da6fc34c022f5 C3A
+c876d29ace62f329da3e5e2874f546fef79de9a8 C2A
+1356af1f05d7630f1252618bfe5b5116c9c76654 C1A
+
+2. Cambiamos a la rama B para visualizar los commits
+
+git checkout nuevafuncionalidad
+
+$ git log --pretty=oneline
+
+e7e7b0a1a900b541cbb507d1a638cbe0c92c2697 C3B
+0244a2f19abf4a38ac77b6c376512c0e0a86d9d4 C2B
+c5d160eae85ebfd5631a716f39842a1f99ea947d C1B
+
+Con esto se identifica el #ID del commit C2B para poder pasarlo a la rama A (master)
+– 0244a2f19abf4a38ac77b6c376512c0e0a86d9d4 C2B
+
+3. Una vez teniendo el #ID del commit, cambiamos de rama a la A (master) para realizar un cherry-pick
+$ git checkout master
+
+Al realizar un cherry-pick indicamos que solo el commit con el #ID va ser aplicado en la rama donde estamos actualmente, en este caso en la rama A (master).
+Para este ejemplo el commit es C2B
+El formato del cherry-pick sería el siguiente: git cherry-pick #ID
+
+$ git cherry-pick 0244a2f19abf4a38ac77b6c376512c0e0a86d9d4
+
+	[master adee66a] C2B
+	1 file changed, 0 insertions(+), 0 deletions(-)
+
+4. Para terminar revisamos los commits y vemos que se aplicó correctamente
+$ git log --pretty=oneline
 ```
 
 ## Cómo realizar commits
