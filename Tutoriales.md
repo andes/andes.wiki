@@ -1,3 +1,5 @@
+(En construcción)
+
 # Conocimientos básicos
 1. Javascript
 1. Typescript
