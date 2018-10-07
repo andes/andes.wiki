@@ -19,7 +19,7 @@
 1. https://www.youtube.com/watch?v=Xxqh0RoWxNc
 
 ### NodeJS
-1. ttps://www.youtube.com/watch?v=BhvLIzVL8_o
+1. https://www.youtube.com/watch?v=BhvLIzVL8_o
 
 ### MongoDB
 1. https://www.youtube.com/watch?v=Apbk83XL8L8
