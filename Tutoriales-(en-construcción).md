@@ -1,0 +1,42 @@
+# Conocimientos básicos
+1. Javascript
+1. Typescript
+1. NodeJS
+1. MongoDB
+1. HTML
+1. CSS
+1. Bootstrap 4+
+1. Angular 6+
+1. Git
+
+## Tutoriales
+### Javascript
+1. https://www.youtube.com/watch?v=RqQ1d1qEWlE
+
+### Typescript
+1. https://www.youtube.com/watch?v=Xxqh0RoWxNc
+
+### NodeJS
+1. ttps://www.youtube.com/watch?v=BhvLIzVL8_o
+
+### MongoDB
+1. https://www.youtube.com/watch?v=Apbk83XL8L8
+
+### HTML
+1. https://www.youtube.com/watch?v=rbuYtrNUxg4
+
+### CSS
+1. https://www.youtube.com/watch?v=W6GTDfrWjXs
+
+### Bootstrap
+1. https://www.youtube.com/watch?v=7s1RjItUBqU&list=PLL0TiOXBeDagsYUYFO9WMwDtuDuoGZVB9
+2. https://www.youtube.com/watch?v=qmPmwdshCMw
+
+### Angular
+1. https://www.youtube.com/watch?v=AR1tLGQ7COs
+1. https://www.youtube.com/watch?v=OrCdt865WOg
+
+### GIT
+1. https://www.youtube.com/watch?v=HiXLkL42tMU
+
+
