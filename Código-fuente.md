@@ -5,7 +5,7 @@
 - [Organización general](#organizaci%C3%B3n-general)
 - [API (https://github.com/andes/api)](#api-httpsgithubcomandesapi)
 - [APP (https://github.com/andes/app)](#app-httpsgithubcomandesapp)
-- [Routing (https://github.com/andes/app)](#app-httpsgithubcomandesapp)
+- [Routing (https://github.com/andes/app)](#routing)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
