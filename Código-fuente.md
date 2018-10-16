@@ -5,6 +5,7 @@
 - [Organización general](#organizaci%C3%B3n-general)
 - [API (https://github.com/andes/api)](#api-httpsgithubcomandesapi)
 - [APP (https://github.com/andes/app)](#app-httpsgithubcomandesapp)
+- [Routing (https://github.com/andes/app)](#app-httpsgithubcomandesapp)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -89,3 +90,12 @@ Cada componente tiene 7 directorios que organizan los archivos.
     │    ├── pipes            
     │    └── services          
     └── ...                 
+
+### Routing 
+El routing en la aplicación debe seguir el mismo esquema que el código fuente:
+
+```javascript
+{ path: 'apps/rup/internacion/cama', component: CamaCreateUpdateComponent, canActivate: [RoutingGuard] },
+{ path: 'apps/rup/internacion/mapaCamas', component: MapaDeCamasComponent, canActivate: [RoutingGuard] },
+...
+```
