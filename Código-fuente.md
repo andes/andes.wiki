@@ -91,7 +91,7 @@ Cada componente tiene 7 directorios que organizan los archivos.
     │    └── services          
     └── ...                 
 
-### Routing 
+#### App routing 
 El routing en la aplicación debe seguir el mismo esquema que el código fuente:
 
 ```javascript
