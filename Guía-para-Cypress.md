@@ -156,8 +156,38 @@ Esta palabra se debe agregar dentro del get, luego del elemento sobre el que se 
 ## Trabajando con nuestros componentes
 A modo de ejemplo, se trabajará con este código HTML que carece de sentido como página. Se pretende explicar los ejemplos un poco mejor que en la [`documentación oficial`](https://docs.cypress.io/guides/overview/why-cypress.html).
 
-```
-<INSERTE AQUI EJEMPLO DE HTML>
+```HTML
+<plex-layout main="8">
+    <plex-layout-main>
+        <div class="col-md-12">
+          <form #formulario="ngForm">
+            <div class="row">
+              <div class="col-md-4">
+                <plex-text label="Nombre" [(ngModel)]="profesional.nombre" name="profesional.nombre" 
+                 [readonly]="validado" [required]="true"></plex-text>
+              </div>
+              <div class="col-md-4">
+                <plex-text label="Apellido" [(ngModel)]="profesional.apellido" name="profesional.apellido"
+                 [readonly]="validado" [required]="true"></plex-text>
+              </div>
+              <div class="col-md-4">
+                <plex-int label="Número de Documento" [(ngModel)]="profesional.documento" 
+                 name="profesional.documento" [readonly]="validado" [required]="true"></plex-int>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-md-3">
+                <plex-select [data]="sexos" [(ngModel)]="profesional.sexo" name='sexo' 
+                 placeholder="Seleccione..." label="Sexo" [readonly]="validado" [required]="true"></plex-select>
+              </div>
+              <div class="col-md-3">
+                <plex-bool [(ngModel)]="noPoseeContacto" label="No posee ningún tipo de contacto" 
+                 name="noPoseeContacto" (change)="limpiarContacto()"></plex-bool>
+              </div>
+            </div>
+         </div>
+    </plex-layout-main>
+</plex-layout>
 ```
 ### plex-text
 ```javascript
@@ -175,7 +205,7 @@ Si se debiera probar que no se haya podido ingresar ciertos caracteres, realizar
 ### plex-int
 Con los `plex-int` se puede ingresar cualquier caracter pero solo se cargan los números. Esto lo podemos probar con el `should('have.value', '8300')`.
 ```javascript
-cy.get('plex-int[name="codigoPostalReal"] input').type('83rtes00').should('have.value', '8300');
+cy.get('plex-int[name="Número de Documento"] input').type('3e5w2e9r7t8u5i4').should('have.value', '35297854');
 ```
 
 ### plex-select
