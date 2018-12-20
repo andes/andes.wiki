@@ -25,6 +25,7 @@
   - [Problemas encontrados](#problemas-encontrados)
     - [Identificar elementos](#identificar-elementos)
     - [No se actualizó componente](#no-se-actualiz%C3%B3-componente)
+    - [Borrar contenido de un input](#borrar-contenido-de-un-input)
     - [Todavía no pudimos resolver](#todav%C3%ADa-no-pudimos-resolver)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
@@ -237,6 +238,17 @@ cy.get('plex-layout-sidebar plex-button[label="Validar con servicios de Renaper"
 cy.wait(10000); // espera de 10 segundos
 cy.contains('El profesional no se encontró en RENAPER'); // se levanta un plex-info lanzado en el component.ts
 cy.get('button[class="swal2-confirm btn btn-warning"]').contains('Aceptar').click(); // click en el botón Aceptar de color naranja
+```
+
+### Borrar contenido de un input
+Cuando se desea escribir sobre un componente, el `type()` concatena a lo que ya tiene. Si este componente tiene cargado algo ya y se necesita reemplazarlo por otro valor, se debe utilizar los [`argumentos`](https://docs.cypress.io/api/commands/type.html#Arguments) `{selectall}` y `{backspace}` para seleccionar todo el contenido y borrarlo.
+
+```javascript
+// suponiendo que tengo un filtro de fecha que está cargado con el día de hoy por defecto y quiero cambiarlo a 10/10/2018
+cy.get('plex-datetime[name="fechaDesde"] input').type('{selectall}{backspace}10/10/2018');
+// O podría guardar la fecha en una variable
+ let proximaSemana = Cypress.moment().add(7, 'days').format('DD/MM/YYYY');
+cy.get('plex-datetime[name="fechaDesde"] input').type('{selectall}{backspace}' + proximaSemana);
 ```
 ### Todavía no pudimos resolver
 - Verificar que los componentes estén deshabilitados. Cypress no da soporte a esta propiedad (v3.1.0).
