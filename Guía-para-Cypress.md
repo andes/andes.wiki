@@ -268,6 +268,13 @@ cy.get('plex-layout-sidebar plex-button[label="Validar con servicios de Renaper"
 cy.wait(10000); // espera de 10 segundos
 cy.contains('El profesional no se encontró en RENAPER'); // se levanta un plex-info lanzado en el component.ts
 cy.get('button[class="swal2-confirm btn btn-warning"]').contains('Aceptar').click(); // click en el botón Aceptar de color naranja
+
+// Esta sería otra opción para utilizar el operador wait. Con esto se espera a que la API devuelva los resultados. Así se evita depender del rendimiento del sistema. No se desperdicia tiempo al poner mas segundos de los necesarios ni fracasa la prueba porque la API demora más del tiempo especificado
+cy.route('**/api/modules//fuentesAutenticas/renaper**').as('renaper'); // establece una ruta y le asigna un alias. Los ** actúan como puntos suspensivos. Puede haber algo antes o algo después, lo que importa es si matchea como aparece acá, le asigna el alias "renaper"
+cy.get('plex-layout-sidebar plex-button[label="Validar con servicios de Renaper"]').click(); // realizo el evento que dispara la consulta a la API
+cy.wait('@renaper').then(function(xhr) { // 
+            // se ejecuta solo si se ejecutó una consulta a "renaper"
+        });
 ```
 
 ### Borrar contenido de un input
