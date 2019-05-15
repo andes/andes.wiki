@@ -8,11 +8,14 @@
     - [Estado actual](#estado-actual)
     - [Manejo de ramas](#manejo-de-ramas)
     - [Operaciones especiales](#operaciones-especiales)
-  - [Cómo realizar commits](#c%C3%B3mo-realizar-commits)
-    - [Hacer commits pequeños](#hacer-commits-peque%C3%B1os)
-    - [Usar estilo imperativo](#usar-estilo-imperativo)
+  - [Guía de estilos para el mensaje del commit](#gu%C3%ADa-de-estilos-para-el-mensaje-del-commit)
+    - [Tipo](#tipo)
+    - [Ambito o Modulo](#ambito-o-modulo)
+    - [Asunto](#asunto)
+    - [Cuerpo](#cuerpo)
+    - [Pie](#pie)
     - [Ejemplos de mensajes de commits que deben evitarse](#ejemplos-de-mensajes-de-commits-que-deben-evitarse)
-    - [Referencias especiales en GitHub](#referencias-especiales-en-github)
+- [Nociones generales](#nociones-generales)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -24,7 +27,7 @@
 Cada vez que se realice una publicación en producción, actualizar la rama en la que trabajamos:
 
 ```
-git pull master
+git pull --rebase origin master
 ```
 
 ### Estado actual
@@ -96,25 +99,53 @@ $ git cherry-pick 0244a2f19abf4a38ac77b6c376512c0e0a86d9d4
 $ git log --pretty=oneline
 ```
 
-## Cómo realizar commits
+## Guía de estilos para el mensaje del commit
 
-### Hacer commits pequeños
-- La bitácora de commits deben contar una historia. 
-- Los mensajes deben ser cortos y explicitar cuáles son los cambios realizados.
-- Cada commit debe tener una única funcionalidad. Si, por ejemplo se corrigen dos bugs, deben realizarse dos commits separados.
-- La funcionalidad debe estar completa.
-- Cuando aplico el commit el código debe compilar
+Cada mensaje del commit consiste de un **título**, un **cuerpo** y un **pie**. El **título** tiene un formato especial que incluye **tipo**, **ambito** o **modulo** y **asunto**.
 
-### Usar estilo imperativo
-Escribir los mensajes en presente como si se le indicase a alguien una acción a seguir. No escribir en pasado.
-Se puede utilizar la siguiente frase para ayudar a formular el mensaje:
-> Si se aplica este commit, se _(commit message)_
-> 
-> Si se aplica este commit, se _resuelve el problema con iPhone_
-> 
-> Si se aplica este commit, se _actualiza funcionalidad de agendas_
+```
+<tipo>(<modulo>): <asunto>
+<BLANK LINE>
+<cuerpo>
+<BLANK LINE>
+<pie>
+```
 
-### Ejemplos de mensajes de commits que deben evitarse
+El **título** es obligatorio pero el **modulo** del **título** no.
+
+### Tipo
+Es uno de las siguientes opciones:
+- feat: Agrega nueva funcionalidad
+- fix: Resuelve un bug
+- docs: Cambia o agrega **solamente** documentación.
+- style: Cambia código sin alterar la semantica del mismo (linting)
+- refactor: Refactorización de código que no arregla un bug o agrega una nueva funcionalidad.
+- perf: Cambios de performance.
+- test: Agrega o corrige **solamente** un tests.
+- chore: Hace cambios en el proceso de compilado, linting, o agrega librerías nuevas. 
+
+### Modulo o Ambito
+El ambito o modulo dónde el commit tiene afecto. Ejemplo: citas, mpi, package, circleci, rup, huds, etc. 
+
+### Asunto
+- La bitácora de commits deben contar una historia
+- Los asuntos deben ser cortos y explicitar cuáles son los cambios realizados
+- Usar estilo imperativo
+- Mo terminar con un "."
+- No debe arrancar con mayúscula.
+
+### Cuerpo
+
+El cuerpo debe estar escrito en estilo imperativo y debe contener información de porque se realizo el cambioy contraste con el viejo funcionamiento.
+
+### Pie
+
+El pie debe contener información sobre **Breaking Change** y también hacer uso de las [referencia especiales](https://help.github.com/articles/closing-issues-via-commit-messages/) de GIT.
+- fix #123  
+- close #345  
+- merge #678 into master   
+
+## Ejemplos de mensajes de commits que deben evitarse
 - fixed a bug
 - changed a few things
 - removing method
@@ -124,8 +155,9 @@ Se puede utilizar la siguiente frase para ayudar a formular el mensaje:
 - commit
 - commitcito
 - update
-  
-### Referencias especiales en GitHub
-- fix #123 // cierra automáticamente el issue #123
-- close #345 // cierra automáticamente el issue #345
-- merge #678 into master  // referencia el pull request #678
+ 
+## Nociones generales
+
+- Cada commit debe tener una única funcionalidad. Si, por ejemplo se corrigen dos bugs, deben realizarse dos commits separados.
+- La funcionalidad debe estar completa.
+- Cuando aplico el commit el código debe compilar
