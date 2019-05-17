@@ -4,7 +4,7 @@
 > These resources are manipulated using HTTP requests where the method (GET, POST, PUT, PATCH, DELETE) 
 > has specific meaning.
 
-La clave príncipal de REST consiste en separar nuestra API en `recursos lógicos` que son manipulados mediante consultas HTTP donde cada método tiene un significado específico. 
+La clave principal de REST consiste en separar nuestra API en `recursos lógicos` que son manipulados mediante consultas HTTP donde cada método tiene un significado específico. 
 
 Estos recursos no siempre deben mapear uno a uno con nuestra base de datos. Una colección de mongo puede contener varios recursos lógicos o un recurso puede directamente no existir en la base de datos. 
 
@@ -40,11 +40,11 @@ Ejemplos:
 * PATCH /pacientes/1/contacto/56 - Modifica el contacto con id #56 del paciente #1
 * GET   /prestaciones/4/estados  - Devuelve el historial de estados de una prestación
 ```
-**Nota**: Dependiendo de la situación en los metodos GET, los subdocumentos se pueden devolver directamente al consultar por el documento padre. 
+**Nota**: Dependiendo de la situación en los métodos GET, los subdocumentos se pueden devolver directamente al consultar por el documento padre. 
 
 ### Operaciones especiales
 
-En muchas ocasiones hay operaciones que no se ajustan con los principios REST. Existen distintos métodos para solventar dichas situaciones:
+En muchas ocasiones hay operaciones que no se ajustan a los principios REST. Existen distintos métodos para solventar dichas situaciones:
 
 + Una acción compleja puede ser mapeada a un campo del recurso y accionada mediante un PATCH al cambiar su valor. 
 + Tratar una acción como un subrecurso. Por ejemplo, GITHUB deja marcar como favorito un gist mediante  `PUT /gists/:id/star` y desmarcar con `DELETE /gists/:id/star`
