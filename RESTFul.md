@@ -6,7 +6,7 @@
 
 La clave príncipal de REST consiste en separar nuestra API en `recursos lógicos` que son manipulados mediante consultas HTTP donde cada método tiene un significado específico. 
 
-Estos recursos no siempre deben mappear uno a uno con nuestra base de datos. Una colección de mongo contener varios recursos lógicos o un recurso puede directamente no existir en la base de datos. 
+Estos recursos no siempre deben mapear uno a uno con nuestra base de datos. Una colección de mongo puede contener varios recursos lógicos o un recurso puede directamente no existir en la base de datos. 
 
 El principio REST define los siguientes métodos **básicos** para manejar operaciones CRUD(ABM):
 
