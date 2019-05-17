@@ -44,7 +44,7 @@ Ejemplos:
 
 ### Operaciones especiales
 
-En muchas ocaciones hay operaciones que no encuadran con los principios REST. Acá es donde las cosas se ponen difusas y hay distintos métodos para solventar estas líos:
+En muchas ocasiones hay operaciones que no se ajustan con los principios REST. Existen distintos métodos para solventar dichas situaciones:
 
 + Una acción compleja puede ser mapeada a un campo del recurso y accionada mediante un PATCH al cambiar su valor. 
 + Tratar una acción como un subrecurso. Por ejemplo, GITHUB deja marcar como favorito un gist mediante  `PUT /gists/:id/star` y desmarcar con `DELETE /gists/:id/star`
