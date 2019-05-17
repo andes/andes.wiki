@@ -37,16 +37,26 @@ Para mejor organización y navegación, el código sigue el esquema de la [arqui
     └── ...
 
 ### API (https://github.com/andes/api)
-Cada componente tiene 4 directorios que organizan los archivos.
+Cada modulo va a estar separado por recursos y dentro de este se van a agregar los siguientes archivos:
 
     .
     ├── core                        
     │    ├── mpi
-    │    │   ├── controllers        # Controladores y funciones compartidas
-    │    │   ├── jobs               # Scripts que se ejecutan tareas automatizadas
-    │    │   ├── routes             # APIs
-    │    │   └── schemas            # Esquemas de base de datos
-    │    └── ...                 
+    │    │   ├── pacientes
+    │    │   |   ├── pacientes.controler.ts
+    │    │   |   ├── pacientes.controler.spec.ts
+    │    │   |   ├── pacientes.routes.ts
+    │    │   |   ├── pacientes.routes.spec.ts
+    │    │   |   ├── pacientes.schema.ts
+    │    │   |   ├── pacientes.schema.spec.ts
+    │    │   |   ├── pacientes.interfaces.ts
+    │    │   |   └── ...
+    │    │   └── ...                 
+    │    └── ...                   
+    └── ...
+
+Cada archivo va acompañado con sus test unitarios correspondientes. 
+
 
 Componentes como RUP, por su complejidad, están subdivididos en subcomponentes
 
