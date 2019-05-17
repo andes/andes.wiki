@@ -60,3 +60,4 @@ Los métodos GET deben implementar los siguientes parametros especiales:
 * **search**: En algunos recurso cuando se quiere hacer una busqueda por texto en multiples campos, utilizar el parámetro search. Ejemplo: `GET /pacientes?search=jua pere`.
 
 
+Fuente: https://www.vinaysahni.com/best-practices-for-a-pragmatic-restful-api
