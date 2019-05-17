@@ -54,9 +54,9 @@ En muchas ocaciones hay operaciones que no encuadran con los principios REST. Ac
 
 Los métodos GET deben implementar los siguientes parametros especiales:
 
-* skip: Cantidad elementos al saltear (útil para páginar).
-* limit: Cantidad de elementos a devolver por la API (útil para páginar).
-* fields: Campos del recurso a devolver. Ejemplo= `fields=+nombre +apellido` o `fields=-fechaNacimiento -sexo` 
-* search: En algunos recurso cuando se quiere hacer una busqueda por texto en multiples campos, utilizar el parámetro search. Ejemplo: `GET /pacientes?search=jua pere`.
+* **skip**: Cantidad elementos al saltear (útil para páginar).
+* **limit**: Cantidad de elementos a devolver por la API (útil para páginar).
+* **fields**: Campos del recurso a devolver. Ejemplo= `fields=+nombre +apellido` o `fields=-fechaNacimiento -sexo` 
+* **search**: En algunos recurso cuando se quiere hacer una busqueda por texto en multiples campos, utilizar el parámetro search. Ejemplo: `GET /pacientes?search=jua pere`.
 
 
