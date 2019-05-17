@@ -48,16 +48,16 @@ En muchas ocasiones hay operaciones que no se ajustan a los principios REST. Exi
 
 + Una acción compleja puede ser mapeada a un campo del recurso y accionada mediante un PATCH al cambiar su valor. 
 + Tratar una acción como un subrecurso. Por ejemplo, GITHUB deja marcar como favorito un gist mediante  `PUT /gists/:id/star` y desmarcar con `DELETE /gists/:id/star`
-+ Algunas veces es muy complejo mapear una acción especifica al estandar REST, por ejemplo una búsqueda multi-recuro. En esos casos, es corrector crear el Endpoint necesario y dejar bien **documentado**.
++ Algunas veces es muy complejo mapear una acción especifica al estandar REST, por ejemplo una búsqueda multi-recurso. En esos casos, es correcto crear un Endpoint necesario y dejar bien **documentado**.
 
 ### Parámetros especiales en GET
 
-Los métodos GET deben implementar los siguientes parametros especiales:
+Los métodos GET deben implementar los siguientes parámetros especiales:
 
 * **skip**: Cantidad elementos al saltear (útil para páginar).
-* **limit**: Cantidad de elementos a devolver por la API (útil para páginar).
+* **limit**: Cantidad de elementos a devolver por la API (útil para paginar).
 * **fields**: Campos del recurso a devolver. Ejemplo= `fields=+nombre +apellido` o `fields=-fechaNacimiento -sexo` 
-* **search**: En algunos recurso cuando se quiere hacer una busqueda por texto en multiples campos, utilizar el parámetro search. Ejemplo: `GET /pacientes?search=jua pere`.
+* **search**: En algunos recursos cuando se quiere hacer una búsqueda por texto en múltiples campos, utilizar el parámetro search. Ejemplo: `GET /pacientes?search=jua pere`.
 
 
 Fuente: https://www.vinaysahni.com/best-practices-for-a-pragmatic-restful-api
