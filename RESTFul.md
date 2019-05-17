@@ -48,7 +48,7 @@ En muchas ocaciones hay operaciones que no encuadran con los principios REST. Ac
 
 + Una acción compleja puede ser mapeada a un campo del recurso y accionada mediante un PATCH al cambiar su valor. 
 + Tratar una acción como un subrecurso. Por ejemplo, GITHUB deja marcar como favorito un gist mediante  `PUT /gists/:id/star` y desmarcar con `DELETE /gists/:id/star`
-+ Algunas vez es muy complejo mapear una acción especifica al estandar REST, por ejemplo una búsqueda multi-recuro. En esos casos, es corrector crear el Endpoint necesario y dejar bien **documentado**.
++ Algunas veces es muy complejo mapear una acción especifica al estandar REST, por ejemplo una búsqueda multi-recuro. En esos casos, es corrector crear el Endpoint necesario y dejar bien **documentado**.
 
 ### Parámetros especiales en GET
 
