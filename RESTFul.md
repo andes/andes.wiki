@@ -36,8 +36,8 @@ Cuando trabajamos con "relaciones" o subdocumentos dentro de un recurso que son 
 
 Ejemplos: 
 ```
-* POST  /pacientes/1/contacto    - Agrega un nuevo contacto al paciente #1
-* PATCH /pacientes/1/contacto/56 - Modifica el contacto con id #56 del paciente #1
+* POST  /pacientes/1/contactos    - Agrega un nuevo contacto al paciente #1
+* PATCH /pacientes/1/contactos/56 - Modifica el contacto con id #56 del paciente #1
 * GET   /prestaciones/4/estados  - Devuelve el historial de estados de una prestación
 ```
 **Nota**: Dependiendo de la situación en los métodos GET, los subdocumentos se pueden devolver directamente al consultar por el documento padre. 
@@ -54,10 +54,22 @@ En muchas ocasiones hay operaciones que no se ajustan a los principios REST. Exi
 
 Los métodos GET deben implementar los siguientes parámetros especiales:
 
-* **skip**: Cantidad elementos al saltear (útil para páginar).
+* **skip**: Cantidad de elementos al saltear (útil para paginar).
 * **limit**: Cantidad de elementos a devolver por la API (útil para paginar).
 * **fields**: Campos del recurso a devolver. Ejemplo= `fields=+nombre +apellido` o `fields=-fechaNacimiento -sexo` 
 * **search**: En algunos recursos cuando se quiere hacer una búsqueda por texto en múltiples campos, utilizar el parámetro search. Ejemplo: `GET /pacientes?search=jua pere`.
+
+### Filtros
+
+Utilizar una única forma de implementar filtros en una query. Para las búsquedas parciales o por expresiones regulares en campos tipo _string_, se deberá anteponer el símbolo ^. Ejemplo: `GET /pacientes?nombre=^uan`.  En caso que no exista dicho símbolo, el filtro será por igualdad.  Para los campos de tipo _Array_, los filtros se realizarán por entidad y valor.
+
+identificadores = entidad1 | valor1. 
+Ejemplo: `GET /pacientes?identificadores=ANDES|123`.
+
+
+
+
+
 
 
 Fuente: https://www.vinaysahni.com/best-practices-for-a-pragmatic-restful-api
