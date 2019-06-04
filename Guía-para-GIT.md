@@ -5,7 +5,7 @@
 - [Guía para utilización de GIT](#gu%C3%ADa-para-utilizaci%C3%B3n-de-git)
   - [Guía de estilos para el mensaje del commit](#gu%C3%ADa-de-estilos-para-el-mensaje-del-commit)
     - [Tipo](#tipo)
-    - [Ambito o Modulo](#ambito-o-modulo)
+    - [Módulo o Ámbito](#m%C3%B3dulo-o-%C3%A1mbito)
     - [Asunto](#asunto)
     - [Cuerpo](#cuerpo)
     - [Pie](#pie)
@@ -15,8 +15,7 @@
     - [Estado actual](#estado-actual)
     - [Manejo de ramas](#manejo-de-ramas)
     - [Operaciones especiales](#operaciones-especiales)
-
-- [Nociones generales](#nociones-generales)
+  - [Nociones generales](#nociones-generales)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -25,17 +24,17 @@
 
 ## Guía de estilos para el mensaje del commit
 
-Cada mensaje del commit consiste de un **título**, un **cuerpo** y un **pie**. El **título** tiene un formato especial que incluye **tipo**, **ambito** o **modulo** y **asunto**.
+Cada mensaje del commit consiste de un **título**, un **cuerpo** y un **pie**. El **título** tiene un formato especial que incluye **tipo**, **ámbito** o **módulo** y **asunto**.
 
 ```
-<tipo>(<modulo>): <asunto>
+<tipo>(<módulo>): <asunto>
 <BLANK LINE>
 <cuerpo>
 <BLANK LINE>
 <pie>
 ```
 
-El **título** es obligatorio pero el **modulo** del **título** no.
+El **título** es obligatorio pero el **módulo** del **título** no.
 
 ### Tipo
 Es uno de las siguientes opciones:
@@ -48,24 +47,25 @@ Es uno de las siguientes opciones:
 - test: Agrega o corrige **solamente** un tests.
 - chore: Hace cambios en el proceso de compilado, linting, o agrega librerías nuevas. 
 
-### Modulo o Ambito
-El ambito o modulo dónde el commit tiene afecto. Ejemplo: citas, mpi, package, circleci, rup, huds, etc. 
+### Módulo o Ámbito
+El ámbito o módulo donde el commit tiene afecto. Ejemplo: citas, mpi, package, circleci, rup, huds, etc. 
 
 ### Asunto
 - La bitácora de commits deben contar una historia
 - Los asuntos deben ser cortos y explicitar cuáles son los cambios realizados
 - Usar estilo imperativo
-- Mo terminar con un "."
+- No terminar con un "."
 - No debe arrancar con mayúscula.
 
 ### Cuerpo
 
-El cuerpo debe estar escrito en estilo imperativo y debe contener información de porque se realizo el cambioy contraste con el viejo funcionamiento.
+El cuerpo debe estar escrito en estilo imperativo y debe contener información de porque se realizo el cambio y contraste con el viejo funcionamiento.
 
 ### Pie
 
 El pie debe contener información sobre **Breaking Change** y también hacer uso de las [referencia especiales](https://help.github.com/articles/closing-issues-via-commit-messages/) de GIT.
 - fix #123  
+- fix andes/app#123 (para referenciar con un commit de la API un issue cargado en el repositorio de la app)
 - close #345  
 - merge #678 into master   
 
