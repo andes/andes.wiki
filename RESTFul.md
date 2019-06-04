@@ -60,13 +60,23 @@ Los métodos GET deben implementar los siguientes parámetros especiales:
 * **search**: En algunos recursos cuando se quiere hacer una búsqueda por texto en múltiples campos, utilizar el parámetro search. Ejemplo: `GET /pacientes?search=jua pere`.
 
 ### Filtros
+Dependiendo del campo a filtrar y del tipo de dato, se establecen las siguientes formas de búsqueda según el tipo:
 
-Utilizar una única forma de implementar filtros en una query. Para las búsquedas parciales o por expresiones regulares en campos tipo _string_, se deberá anteponer el símbolo ^. Ejemplo: `GET /pacientes?nombre=^uan`.  En caso que no exista dicho símbolo, el filtro será por igualdad.  Para los campos de tipo _Array_, los filtros se realizarán por entidad y valor.
+* **Boolean**: Utilizar las palabras claves __true_ y _false_.
+* **Number**: El filtro se hacer por igualdad.
+* **String:**:  El filtro será por igualdad, a menos que se anteponga el símbolo ^ para las búsquedas parciales o por expresiones regulares.
 
-identificadores = entidad1 | valor1. 
-Ejemplo: `GET /pacientes?identificadores=ANDES|123`.
+Ejemplo: `GET /pacientes?nombre=^uan`.
 
+* **Array**: Los filtros de un campo de tipo array se realizarán de la siguiente manera: `campo=key|value`. Donde la `key` y el `value` se mapearan internamente a un par de campos del array. El `valor` puede ser opcional.
 
+Ejemplo: En el recurso paciente, para filtrar por identificadores, la `key` es _entidad_ y el `value` es _valor_:
+
+```
+GET /pacientes?identificadores=ANDES|123
+```
+
+Busca todos los pacientes que tengan como identificador ANDES con el valor 123. 
 
 
 
