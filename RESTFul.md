@@ -64,11 +64,11 @@ Dependiendo del campo a filtrar y del tipo de dato, se establecen las siguientes
 
 * **Boolean**: Utilizar las palabras claves __true_ y _false_.
 * **Number**: El filtro se hacer por igualdad.
-* **String:**:  El filtro será por igualdad, a menos que se anteponga el símbolo ^ para las búsquedas parciales o por expresiones regulares.
+* **String**:  El filtro será por igualdad, a menos que se anteponga el símbolo ^ para las búsquedas parciales o por expresiones regulares.
 
 Ejemplo: `GET /pacientes?nombre=^uan`.
 
-* **Array**: Los filtros de un campo de tipo array se realizarán de la siguiente manera: `campo=key|value`. Donde la `key` y el `value` se mapearan internamente a un par de campos del array. El `valor` puede ser opcional.
+* **Array**: Los filtros de un campo de tipo array se realizarán de la siguiente manera: `campo=key|value`. Donde la `key` y el `value` se mapearán internamente a un par de campos del array. El `valor` puede ser opcional.
 
 Ejemplo: En el recurso paciente, para filtrar por identificadores, la `key` es _entidad_ y el `value` es _valor_:
 
