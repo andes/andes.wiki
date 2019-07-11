@@ -288,4 +288,4 @@ cy.get('plex-datetime[name="fechaDesde"] input').type('{selectall}{backspace}10/
 cy.get('plex-datetime[name="fechaDesde"] input').type('{selectall}{backspace}' + proximaSemana);
 ```
 ### Todavía no pudimos resolver
-- Verificar que los componentes estén deshabilitados. Cypress no da soporte a esta propiedad (v3.1.0).
+- Verificar que los componentes estén deshabilitados. Cypress no da soporte a esta propiedad (v3.4.0).
