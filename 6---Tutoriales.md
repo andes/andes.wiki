@@ -37,6 +37,7 @@
 ### Angular
 1. https://www.youtube.com/watch?v=AR1tLGQ7COs
 1. https://www.youtube.com/watch?v=OrCdt865WOg
+Angular 8 - https://www.youtube.com/playlist?list=PLK7sa90aSLe7RW_7qotGlmBxMtm-jajCG
 
 ### GIT
 1. https://www.youtube.com/watch?v=HiXLkL42tMU
