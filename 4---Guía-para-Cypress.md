@@ -24,7 +24,7 @@
     - [plex-select](#plex-select)
     - [plex-bool](#plex-bool)
     - [plex-info](#plex-info)
-  - [Problemas encontrados](#problemas-encontrados)
+  - [Más allá de lo introductorio](#problemas-encontrados)
     - [Identificar elementos](#identificar-elementos)
     - [API Calls](#api-calls)
 
