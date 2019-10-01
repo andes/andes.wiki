@@ -19,6 +19,8 @@
   - [Trabajando con nuestros componentes](#trabajando-con-nuestros-componentes)
     - [plex-text](#plex-text)
     - [plex-int](#plex-int)
+    - [plex-phone](#plex-phone)
+    - [plex-button](#plex-button)
     - [plex-select](#plex-select)
     - [plex-bool](#plex-bool)
     - [plex-info](#plex-info)
@@ -81,22 +83,17 @@ context('Aliasing', () => {
 
 Para indicar dónde se deben correr cada una de las pruebas del archivo `.spec.js`, se utiliza el método `beforeEach()` de la librería [`Mocha`](https://mochajs.org/#hooks) que viene incluido en Cypress. Este método se ejecuta antes de cada prueba.
 ```javascript
+
  beforeEach(() => {
         cy.viewport(1280, 720)
-
-        cy.visit(Cypress.env('BASE_URL') + '/tm/profesional', {
-            onBeforeLoad: (win) => {
-                win.sessionStorage.setItem('jwt', token);
-            }
-        });
+        cy.goto('/rup', token);
     })
 ```
 
 Por último van las pruebas. Es muy probable que por pantalla se desee realizar varias pruebas para abarcar múltiples caminos de ejecución. Cada una de las pruebas va dentro de un método `it`:
 ```javascript
 it('Nombre de la prueba', () => {
-    cy.server(); // arranca el servidor, navega a la dirección indicada
-    // Si no se utiliza beforeEach(), acá se debe agregar la línea cy.visit() como sale en el método explicado anteriormente
+    ...
  });
 ```
 ## Buenas prácticas
@@ -153,7 +150,9 @@ Hay eventos de teclado que deben activarse manualmente. El único que utilizamos
 Esta palabra se debe agregar dentro del get, luego del elemento sobre el que se quiere trabajar. Así se puede acceder al contenido del elemento, tanto para modificarlo como para leerlo y validar su contenido.
 
 
-## Trabajando con nuestros componentes
+## Trabajando con PLEX
+Existen diferentes comandos para trabajar con los componentes Plex([archivo de atajos](https://github.com/andes/andes-test-integracion/blob/master/cypress/support/plex.js)), para lograr que el test sea más _fácil de leer_ y conseguir una _consistencia_ entre diferentes test.
+
 A modo de ejemplo, se trabajará con este código HTML que carece de sentido como página. Se pretende explicar los ejemplos un poco mejor que en la [`documentación oficial`](https://docs.cypress.io/guides/overview/why-cypress.html).
 
 ```HTML
@@ -189,46 +188,110 @@ A modo de ejemplo, se trabajará con este código HTML que carece de sentido com
     </plex-layout-main>
 </plex-layout>
 ```
+
 ### plex-text
-```javascript
-cy.get('plex-text[label="Nombre"] input').type('María Patricia');
-```
-El `input` es necesario con los `plex-text` tanto para escribir (`type`) como para obtener el valor que tiene el texto.
+
+El comando `plexText` permite seleccionar el elemento `plex-text`. El primer argumento se utiliza para poder determinar que elemento se quiere seleccionar. Se hace a través de los atributos HTML. Este elemento es encadenable con otros comandos de cypres. Ejemplos:  
 
 ```javascript
-cy.get('plex-text[label="Apellido"] input').should('have.text', 'Peralta');
-```
-En este caso, sin el `input` nos tiraría un error.
+cy.plexText('label="Nombre"').type('María Patricia');
 
-Si se debiera probar que no se haya podido ingresar ciertos caracteres, realizar una prueba similar a la explicada en [plex-int](#plex-int).
+cy.plexText('label="Nombre"', 'María Patricia'); // Atajo rápido
+
+cy.get('div.header).plexText('label="Nombre"').should('have.value', 'María'); 
+```
+
+Tambíen existe el comando `plexTextArea` para poder manejar cajas de observaciones. 
 
 ### plex-int
-Con los `plex-int` se puede ingresar cualquier caracter pero solo se cargan los números. Esto lo podemos probar con el `should('have.value', '8300')`.
+
+El comando `plexInt` permite seleccionar el elemento `plex-int`. Tiene exactamente las mismas habilidades que el `plexText`, es decir, que se encadenable con otros comandos de cypress.
+
 ```javascript
-cy.get('plex-int[name="Número de Documento"] input').type('3e5w2e9r7t8u5i4').should('have.value', '35297854');
+cy.plexInt('label="Documento"').type('34934567');
+
+cy.plexText('name="documento"', '34934567'); // Atajo rápido
+
+cy.get('div.header).plexInt('label="documento"').should('have.value', '3493453332'); 
+```
+
+### plex-phone
+
+El comando `plexPhone` permite seleccionar el elemento `plex-phone`. 
+```javascript
+cy.plexPhone('label="Telefono"').type('34934567');
+
+cy.plexPhone('name="telefono"', '34934567'); // Atajo rápido
+
+cy.get('div.header).plexPhone('label="documento"').should('have.value', '3493453332'); 
+```
+
+### plex-datetime
+
+El comando `plexDatetime` permite seleccionar el elemento `plex-datetime`. 
+```javascript
+cy.plexDatetime('label="Fecha de Nacimiento"').type('01/01/2000');
+
+cy.plexDatetime('name="fechaNacimiento"', '01/01/2000'); // Atajo rápido
+
+cy.get('div.header).plexDatetime('label="Fecha de Nacimiento"').should('have.value', '01/01/2000'); 
+
+```
+### plex-button
+Para trabajar con botones tenemos dos comandos: `plexButton` y `plexButtonIcon`. El botón se selecciona por el texto que tiene dentro. Y existe la variante para los botones que contienen iconos.
+
+```javascript
+
+cy.plexButton('Actualizar').click();
+
+cy.plexButtonIcon('phone-plus').click();
 ```
 
 ### plex-select
-Para seleccionar un opción, lo que se debe hacer es escribir `input` dentro del `get`, luego especificar con `type` la opción simulando la interacción del usuario e ingresar `enter` para que se seleccione la opción.
+
+Para el elemento `plex-select` existen dos comandos, uno para escribir en el input y seleccionar la _primera_ opción, y otro comando para seleccionar una opción por ID.
+
+* `plexSelect`: Recibe como primer parámetro el selector(igual que los elementos anteriores) y como segundo parámetro el ID del elemento a seleccionar.
+
+* `plexSelectType`: Recibe como primer parámetro el selector(igual que los elementos anteriores) y como segundo parámetro el texto a escribir en el input.
+
 ```javascript
-cy.get('plex-select[label="Sexo"] input').type('masculino{enter}');
+// Elige la opción con ID
+cy.plexSelect('label="Tipo"', 'fijo');  
+
+// Selec anidado
+cy.get('fieldset').contains('Datos de contacto').plexSelect('label="Tipo"', 'email');
+
+// Selecciona la opción vía texto
+cy.plexSelectType('name="sexo"', 'Masculino'); 
+
+// Chequear que este seleccionada la opción
+cy.plexSelectType('name="sexo"').contains('Masculino'); 
+
 ```
 
-### plex-bool
-Para tildar/destildar un `plex-bool` se debe especificar que es `input[type="checkbox"]`, luego utilizar el comando `check` o `uncheck`. Con `should('be.checked')` se confirma que haya quedado tildado.
+### plex-bool 
+
+Para seleccionar un elemento `plex-bool`, se utiliza el comando `plexBool`. Recibe como primer parámetro el selector del elemento y como segundo parámetro (opcional) el estado al que pasara el bool.
+
 ```javascript
-cy.get('plex-bool[label="No posee ningún tipo de contacto"] input[type="checkbox"]').check().should('be.checked');
+
+cy.plexBool('name="viveProvActual"', true);
+
+cy.plexBool('name="viveProvActual"', true).should('be.checked');
+
 ```
 
 ### plex-info
-Utilizamos esta validación para saber si finalmente se pudo guardar/crear o hubo algún error.
+
+Para las alertas con confirmaciones, se utiliza el comando `swal`.
+
 ```javascript
-cy.contains('¡El profesional se creó con éxito!');
+cy.swal('confirm');
+
+cy.swal('cancel');
 ```
-Si el `plex-info` se lanza desde el `component.ts` y no está en el HTML al que tiene acceso Cypress, no se podrá encontrar con un 
-```javascript
-cy.get('plex-info');
-```
+
 ## Problemas encontrados
 ### Identificar elementos
  Si se tiene varios elementos del mismo tipo que no pueden identificarse unívocamente porque tienen el mismo label, name, etc., se debe aprovechar del contexto donde se encuentran estos elementos.
