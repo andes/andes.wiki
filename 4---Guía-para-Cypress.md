@@ -26,9 +26,7 @@
     - [plex-info](#plex-info)
   - [Problemas encontrados](#problemas-encontrados)
     - [Identificar elementos](#identificar-elementos)
-    - [No se actualizó componente](#no-se-actualiz%C3%B3-componente)
-    - [Borrar contenido de un input](#borrar-contenido-de-un-input)
-    - [Todavía no pudimos resolver](#todav%C3%ADa-no-pudimos-resolver)
+    - [API Calls](#api-calls)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -292,12 +290,13 @@ cy.swal('confirm');
 cy.swal('cancel');
 ```
 
-## Problemas encontrados
+## Más allá de la introducción
+
 ### Identificar elementos
  Si se tiene varios elementos del mismo tipo que no pueden identificarse unívocamente porque tienen el mismo label, name, etc., se debe aprovechar del contexto donde se encuentran estos elementos.
 ``` HTML
 <plex-layout main="8">
-    <plex-main>
+    <plex-layout-main>
         <plex-text label="Nombre" [(ngModel)]="profesional.nombre" name="profesional.nombre"></plex-text>
     </plex-layout-main>
     <plex-layout-sidebar>
@@ -307,48 +306,35 @@ cy.swal('cancel');
 ```
 En este caso si quisiéramos obtener el primer `plex-text` utilizamos el comando `.first()`.
 ```javascript
-cy.get('plex-text[label="Nombre"] input').first();
+cy.get('plex-layout-main').plexText('label="Nombre"');
 ```
 Para obtener el segundo `plex-text` se anida el `get`.
 ```javascript
-cy.get('plex-layout-sidebar plex-text[label="Nombre"] input');
+cy.get('plex-layout-sidebar').plexText('label="Nombre"');
 ```
 
-### No se actualizó componente
-Hay veces que se interactúa con un componente y luego otros componentes reaccionan y Cypress continúa con la prueba sin esperar que los componentes reaccionen. Por ejemplo, cuando se registra un profesional, existe un botón que permite validarlo por Renaper. Este es un proceso que lleva unos segundos, que una vez terminado hay unas acciones. Si se encontró en Renaper, completa algunos datos del formulario. En caso contrario se muestra un cartel indicando la situación. Entonces hay que utilizar el comando `wait()` para indicar a Cypress que debe esperar la cantidad de milisegundos ingresada como parámetro antes de continuar con la ejecución de comandos.
+### API Calls 
+Ciertos elementos, como botones y select, realizan llamados a la API para obtener datos. Siempre es necesario esperar a que estos llamados terminen para avanzar con los siguientes pasos a testear. Para esto se utiliza el sistema de intercepción de peticiones HTTP de Cypress, dandonos la posibilidad de seperar a que una llamada termine o pudiendo evitarla y devolver el valor que nos sea necesario. 
+
+Esperar a que termine una petición HTTP y chequear condiciones de la misma:
 
 ```typescript
-// Aquí se realiza la prueba de que sí se puede validar por Renaper
-cy.get('plex-layout-sidebar plex-button[label="Validar con servicios de Renaper"]').click();
-cy.wait(10000); // espera de 10 segundos
-// después de validar, se cargan estos campos. Confirmo que se hayan cargado los datos correctos
-cy.get('plex-text[label="Nombre"] input').should('have.value', 'Pedro Rodrigo'); 
-cy.get('plex-text[label="Apellido"] input').should('have.value', 'Gutierrez');
-cy.get('plex-datetime[label="Fecha de nacimiento"] input').should('have.value', '05/03/1991');
+cy.server();
+cy.route('POST', '**api/core/mpi/pacientes').as('crearPaciente');
 
-// Aquí se realiza la prueba de que no se puede validar por Renaper
-cy.get('plex-layout-sidebar plex-button[label="Validar con servicios de Renaper"]').click();
-cy.wait(10000); // espera de 10 segundos
-cy.contains('El profesional no se encontró en RENAPER'); // se levanta un plex-info lanzado en el component.ts
-cy.get('button[class="swal2-confirm btn btn-warning"]').contains('Aceptar').click(); // click en el botón Aceptar de color naranja
-
-// Esta sería otra opción para utilizar el operador wait. Con esto se espera a que la API devuelva los resultados. Así se evita depender del rendimiento del sistema. No se desperdicia tiempo al poner mas segundos de los necesarios ni fracasa la prueba porque la API demora más del tiempo especificado
-cy.route('**/api/modules//fuentesAutenticas/renaper**').as('renaper'); // establece una ruta y le asigna un alias. Los ** actúan como puntos suspensivos. Puede haber algo antes o algo después, lo que importa es si matchea como aparece acá, le asigna el alias "renaper"
-cy.get('plex-layout-sidebar plex-button[label="Validar con servicios de Renaper"]').click(); // realizo el evento que dispara la consulta a la API
-cy.wait('@renaper').then(function(xhr) { // 
-            // se ejecuta solo si se ejecutó una consulta a "renaper"
-        });
+cy.wait('@crearPaciente').then((
+   expect(xhr.status).to.be.eq(200);
+});
 ```
 
-### Borrar contenido de un input
-Cuando se desea escribir sobre un componente, el `type()` concatena a lo que ya tiene. Si este componente tiene cargado algo ya y se necesita reemplazarlo por otro valor, se debe utilizar los [`argumentos`](https://docs.cypress.io/api/commands/type.html#Arguments) `{selectall}` y `{backspace}` para seleccionar todo el contenido y borrarlo.
+Interceptar una petición HTTP:
 
 ```javascript
-// suponiendo que tengo un filtro de fecha que está cargado con el día de hoy por defecto y quiero cambiarlo a 10/10/2018
-cy.get('plex-datetime[name="fechaDesde"] input').type('{selectall}{backspace}10/10/2018');
-// O podría guardar la fecha en una variable
- let proximaSemana = Cypress.moment().add(7, 'days').format('DD/MM/YYYY');
-cy.get('plex-datetime[name="fechaDesde"] input').type('{selectall}{backspace}' + proximaSemana);
+cy.fixture('renaper-1').as('fxRenaper')
+cy.route('GET', '**/api/modules/fuentesAutenticas/renaper?', '@fxRenaper').as('renaper');
+
+...
+
+cy.wait('@renaper');
+
 ```
-### Todavía no pudimos resolver
-- Verificar que los componentes estén deshabilitados. Cypress no da soporte a esta propiedad (v3.4.0).
