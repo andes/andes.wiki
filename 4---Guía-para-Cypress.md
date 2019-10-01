@@ -5,9 +5,9 @@
 - [Guía para Cypress](#gu%C3%ADa-para-cypress)
   - [Características](#caracter%C3%ADsticas)
   - [Preparación del entorno](#preparaci%C3%B3n-del-entorno)
+    - [Entornos de test](#entornos-de-test)
     - [Iniciar Cypress](#iniciar-cypress)
     - [Ejecutar las pruebas](#ejecutar-las-pruebas)
-    - [Antes del git push](#antes-del-git-push)
   - [Desarrollando la primera prueba](#desarrollando-la-primera-prueba)
   - [Buenas prácticas](#buenas-pr%C3%A1cticas)
 - [Elementos que hemos utilizado](#elementos-que-hemos-utilizado)
@@ -44,25 +44,47 @@ Para realizar estas pruebas es necesario asegurar que el sistema, incluida la ba
 - Al terminar las pruebas, se muestra el historial de los comandos ejecutados junto con una captura de pantalla que muestra cómo afectó al sistema. 
 
 ## Preparación del entorno
+Instalar `docker` y `docker-compose`.
 
-Clonar el [`proyecto de testing`](https://github.com/andes/andes-test-integracion).
+Clonar el [`proyecto de test-integración`](https://github.com/andes/andes-test-integracion).
 
-Dentro de la carpeta descargada, instalar Cypress con el siguiente comando:
 ```javascript
-npm install cypress --save-dev
+git clone https://github.com/andes/andes-test-integracion
+cd andes-test-integracion
+npm install
 ```
+
+### Entornos de test
+Existen dos tipos de entornos: `produccion` y `desarrollo`:
+* **produccion:** Levanta las base de datos y la aplicación compilada en modo producción mediante docker. No es necesario tener corriendo la api y app. Por el momento no se puede elegir la rama a testear.
+
+* **develop:** Levanta solamente las base de datos necesarios para testear. Se utiliza cuando estamos creando una nueva funcionalidad y a la vez armando los test.
+
+```script
+// Corre el entorno
+npm run prod:up
+
+// Reinicia la base de datos
+npm run prod:reset 
+
+// Apaga y borra las base de datos
+npm run prod:down
+```
+Antes de volver a probar los test es necesario reiniciar el entorno con el comando `reset`.
+
 ### Iniciar Cypress
-Ejecutando este comando dentro de la carpeta del proyecto, se abrirá una ventana con un listado de pruebas disponibles, separadas en carpetas de acuerdo a la organización del proyecto.
+Antes de correr Cypress, hay que configurar dos variables de entorno:
+* **BASE_URL:** URL de la aplicación.
+* **API_SERVER:** URL de la API.
+
+Atajos: 
 ```javascript
-npx cypress open
+// Modo develop
+npm start 
+
+// Modo producción
+npm run prod
 ```
-
-### Ejecutar las pruebas
-Para realizar las pruebas, tanto la app como la api deben estar ejecutándose. La base de datos debe tener todos los datos necesarios para realizar la prueba. Por ejemplo, se quiere probar la búsqueda de un profesional, entonces a Cypress se le indicará que ingrese ciertos valores en los filtros de búsqueda y, de los resultados, que seleccione el profesional deseado. Si el profesional no se encuentra, Cypress lanzará un error. Es por esto que la base de datos debe tener los datos necesarios para la prueba, en este caso el profesional que se desea seleccionar de los resultados.
-Del listado que se muestra en la ventana de Cypress, luego de iniciarlo, se debe seleccionar las pruebas que se desean correr y se irán ejecutando una por una hasta terminar.
-
-### Antes del git push
-Para asegurar que se puedan ejecutar bien las pruebas, se debe incluir en el proyecto un archivo con los documentos necesarios. Indicar en el pull request la colección donde se deben agregar los objetos.
 
 ## Desarrollando la primera prueba
 Se debe tener acceso al enlace donde se ejecuta la funcionalidad a probar. Probablemente se necesite ingresar con un usuario y contraseña. Es por esto que las pruebas van dentro de:
