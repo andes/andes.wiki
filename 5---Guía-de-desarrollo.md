@@ -45,7 +45,7 @@ Antes de cada commit o al final del desarrollo lintear el código con el siguien
 npm run lint -- --fix 
 ```
 
-En VSCode se puede agregar la extensión tslint y cambiar la configuración para que se corrijan algunos errores al guardar el archivo. 
+En VSCode se puede agregar la extensión [TSLINT](https://marketplace.visualstudio.com/items?itemName=eg2.tslint) y cambiar la configuración para que se corrijan algunos errores al guardar el archivo. 
 
 ```javascript
 "tslint.autoFixOnSave": true
