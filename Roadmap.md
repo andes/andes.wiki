@@ -16,8 +16,7 @@
 
 # 🚀 Roadmap
 
-A partir de Junio/2018 Utilizamos [Proyectos andes](https://proyectos.andes.gob.ar/) para gestionar el proyecto. El roadmap actualizado lo encontrarán en https://pm.andes.gob.ar/projects/andes/roadmap
-
+A partir de Junio/2018 utilizamos [Proyectos andes](https://proyectos.andes.gob.ar/) para gestionar el proyecto.
 ## 📅 Agenda de publicación de releases
 
  Fecha                  | Versión | Milestone
