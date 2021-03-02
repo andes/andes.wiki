@@ -147,6 +147,13 @@ function generateToken(user, profesional, permisos) {
 
 ## Express
 
+#### Nombres de rutas
+Los nombres de las rutas deben estar escritas en **kebab-case**
+
+```
+/api/modules/recurso-general/recurso-especifico
+```
+
 ##### No usar comodines en las rutas
 
 El uso de comodines en la rutas puede traer problemas al cambiar el orden de las rutas o al agregar una nueva antes que esta.
