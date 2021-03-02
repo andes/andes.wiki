@@ -12,6 +12,7 @@
         - [Strings](#strings)
         - [Comentario de código](#comentario-de-c%C3%B3digo)
   - [Express](#express)
+        - [Nombre de rutas](#nombres-de-rutas)
         - [No usar comodines en las rutas](#no-usar-comodines-en-las-rutas)
         - [Usar nombres adecuados](#usar-nombres-adecuados)
         - [Uso de middleware](#uso-de-middleware)
