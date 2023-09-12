@@ -1,4 +1,4 @@
-# Configuración de andesMicroservices
+# Configuración
 
 Para comenzar a trabajar con bi-queries debemos clonar el repositorio de andesMicroservices. 
 
