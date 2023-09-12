@@ -1,4 +1,4 @@
-# Configuración
+## Configuración
 
 Para comenzar a trabajar con bi-queries debemos clonar el repositorio de andesMicroservices. 
 
@@ -30,7 +30,7 @@ Una query tiene el siguiente formato:
        {
     "!match" : {
                "paciente.id" : "#paciente"
-           }
+               }
        },
        {
            "!project" : {
@@ -63,13 +63,14 @@ Puede recibir argumentos, e insertarlos en el aggregate. Por ejemplo:
         		"label" : "Desde",
         		"tipo" : "date",
         		"required" : true 
-          },
-    	          {
+               },
+    	       {
                  "key" : "hasta",
         		"label" : "Hasta",
         		"tipo" : "date",
-	"required" : true 
-             }]
+	                "required" : true 
+               }
+]
 ```
 
 
@@ -78,7 +79,8 @@ Las key “desde” y “hasta” luego son reemplazadas en el pipeline en cada 
 Las queries también se pueden usar para exportar los datos que se obtienen a otra base. Se debe sumar una propiedad más llamada export, con las credenciales para conectarse a la base a la que se va a exportar, la tabla destino y el adapter. Por ejemplo:
 
 ```
-{   "export" : {
+{   
+"export" : {
        "adapter" : "sql-server",
        "table" : "checkouts",
        "deleteColumnKey" : "_id",
@@ -88,7 +90,7 @@ Las queries también se pueden usar para exportar los datos que se obtienen a ot
            "server" : "184.16.1.121",
            "database" : "Andes"
        }
-   }
+}
 ```
 
 _* Por un bug no se pueden ejecutar queries que no tengan argumentos. Devuelve el error "Cannot read property 'concat' of undefined"._
