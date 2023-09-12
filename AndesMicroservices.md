@@ -2,7 +2,7 @@
 
 Para comenzar a trabajar con bi-queries debemos clonar el repositorio de andesMicroservices. 
 
-git clone [https://github.com/andes/andesMicroservices](https://github.com/andes/andesMicroservices)
+`git clone` [https://github.com/andes/andesMicroservices](https://github.com/andes/andesMicroservices)
 
 Dentro de este repositorio se encuentra el proyecto de bi-queries. En el archivo index.ts debemos configurar la constante MONGO_HOST, que debe apuntar a la base donde se encuentra la colección queries con las consultas. Por ejemplo, si yo tengo en mi base local las consultas que quiero ejecutar, hago:
 
