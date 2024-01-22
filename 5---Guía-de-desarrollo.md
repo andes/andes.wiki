@@ -86,7 +86,7 @@ users.User.find();
 Reemplazar por: 
 
 ```javascript
-import { User } users from '../schemas/user';
+import { User } from '../schemas/user';
 
 ...
 
