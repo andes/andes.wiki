@@ -13,7 +13,12 @@
 
 ## Tutoriales
 ### Javascript
-1. https://www.youtube.com/watch?v=RqQ1d1qEWlE
+#### ROADMAP JAVASCRIPT
+1. https://roadmap.sh/javascript
+2. https://www.youtube.com/watch?v=RqQ1d1qEWlE
+3. Objectos en Javascript: https://developer.mozilla.org/es/docs/Learn/JavaScript/Objects
+4. Javascript Asincrónico: https://developer.mozilla.org/es/docs/Learn/JavaScript/Asynchronous
+
 
 ### Typescript
 1. https://www.youtube.com/watch?v=Xxqh0RoWxNc
