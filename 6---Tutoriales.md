@@ -13,8 +13,8 @@
 
 ## Tutoriales
 ### Javascript
-#### ROADMAP JAVASCRIPT
-1. https://roadmap.sh/javascript
+#### 
+1. ROADMAP de conceptos: https://roadmap.sh/javascript
 2. https://www.youtube.com/watch?v=RqQ1d1qEWlE
 3. Objectos en Javascript: https://developer.mozilla.org/es/docs/Learn/JavaScript/Objects
 4. Javascript Asincrónico: https://developer.mozilla.org/es/docs/Learn/JavaScript/Asynchronous
